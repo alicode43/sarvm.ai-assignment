@@ -1,0 +1,74 @@
+<div class="boarding-sequence-container">
+  <div class="header-section">
+    <h3>🚌 Bus Boarding Sequence</h3>
+    @if (sequence().length > 0) {
+      <div class="summary">
+        <span class="total-bookings">Total Bookings: {{ sequence().length }}</span>
+        <button class="download-btn" (click)="downloadSequence()">
+          📥 Download Sequence
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (sequence().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <h4>No boarding sequence generated yet</h4>
+      <p>Upload a booking file to generate the boarding sequence</p>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table class="sequence-table">
+        <thead>
+          <tr>
+            <th class="seq-col">Sequence</th>
+            <th class="booking-col">Booking ID</th>
+            <th class="distance-col">Min Row</th>
+            <th class="seats-col">Seats</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of sequence(); track item.sequenceNumber) {
+            <tr class="sequence-row" [class.priority-high]="item.minSeatDistance <= 5">
+              <td class="seq-cell">
+                <span class="sequence-badge">{{ item.sequenceNumber }}</span>
+              </td>
+              <td class="booking-cell">
+                <strong>{{ item.bookingId }}</strong>
+              </td>
+              <td class="distance-cell">
+                <span class="distance-badge" [class.close]="item.minSeatDistance <= 5">
+                  Row {{ item.minSeatDistance }}
+                </span>
+              </td>
+              <td class="seats-cell">
+                <div class="seats-container">
+                  @for (seat of item.seats; track seat) {
+                    <span class="seat-badge" [class.closest]="isClosestSeat(seat, item)">
+                      {{ seat }}
+                    </span>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="legend">
+      <h4>Legend:</h4>
+      <div class="legend-items">
+        <div class="legend-item">
+          <span class="seat-badge closest">A1</span>
+          <span>Closest seat to front</span>
+        </div>
+        <div class="legend-item">
+          <span class="distance-badge close">Row 5</span>
+          <span>Priority boarding (Row 1-5)</span>
+        </div>
+      </div>
+    </div>
+  }
+</div>

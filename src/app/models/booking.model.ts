@@ -1,7 +1,7 @@
 export interface Booking {
   bookingId: string;
   seats: string[];
-  minSeatDistance?: number; // Calculated field for sorting
+  minSeatDistance?: number; 
 }
 
 export interface BookingSequence {
